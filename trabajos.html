@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Proyectos — María José Ardiles</title>
+
+
+    <!-- =========================
+         FUENTES
+    ========================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =========================
+           VARIABLES
+        ========================= */
+
+        :root {
+
+            --bg-color: #fcf8f5;
+            --box-color: #ebdcd3;
+            --text-dark: #4e3b34;
+            --text-medium: #77655d;
+            --text-muted: #9b8a81;
+            --line-color: #d8c9c0;
+            --footer-color: #5d4037;
+
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            background-color: var(--bg-color);
+
+            color: var(--text-dark);
+
+            font-family: var(--font-sans);
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           MENÚ SUPERIOR
+        ========================= */
+
+        header {
+
+            width: 100%;
+
+            padding: 2.5rem 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.1rem;
+
+            font-weight: 500;
+
+            color: var(--text-dark);
+
+            line-height: 1.3;
+
+            text-decoration: none;
+        }
+
+
+        nav ul {
+
+            display: flex;
+
+            list-style: none;
+
+            gap: 2.5rem;
+        }
+
+
+        nav ul li a {
+
+            text-decoration: none;
+
+            color: var(--text-muted);
+
+            font-size: 0.85rem;
+
+            font-weight: 400;
+
+            transition: color 0.3s ease;
+        }
+
+
+        nav ul li a:hover,
+        nav ul li a.active {
+
+            color: var(--text-dark);
+        }
+
+
+        /* =========================
+           CABECERA
+        ========================= */
+
+        .projects-header {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 11rem 6% 5rem 6%;
+        }
+
+
+        .projects-header-inner {
+
+            border-left: 1px solid var(--line-color);
+
+            padding-left: 25px;
+
+            max-width: 720px;
+        }
+
+
+        .projects-tag {
+
+            display: block;
+
+            margin-bottom: 10px;
+
+            font-size: 0.65rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 4px;
+
+            color: var(--text-muted);
+        }
+
+
+        .projects-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 2.6rem;
+
+            font-weight: 400;
+
+            line-height: 1.2;
+
+            margin-bottom: 1rem;
+        }
+
+
+        .projects-intro {
+
+            max-width: 620px;
+
+            font-size: 0.85rem;
+
+            line-height: 1.9;
+
+            color: var(--text-medium);
+        }
+
+
+        /* =========================
+           CONTENEDOR
+        ========================= */
+
+        .projects-container {
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            padding: 1rem 6% 8rem;
+        }
+
+
+        /* =========================
+           PROYECTOS
+        ========================= */
+
+        .project {
+
+            display: grid;
+
+            grid-template-columns: 0.85fr 1fr;
+
+            gap: 6rem;
+
+            align-items: center;
+
+            margin-bottom: 9rem;
+        }
+
+
+        /*
+         * Alternancia:
+         * Proyecto impar → imagen izquierda
+         * Proyecto par → imagen derecha
+         */
+
+        .project:nth-child(even) {
+
+            grid-template-columns: 1fr 0.85fr;
+        }
+
+
+        .project:nth-child(even) .project-image {
+
+            order: 2;
+        }
+
+
+        .project:nth-child(even) .project-content {
+
+            order: 1;
+        }
+
+
+        /* =========================
+           IMÁGENES
+        ========================= */
+
+        .project-image {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+        }
+
+
+        .project-image-frame {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            height: 480px;
+
+            background-color: var(--box-color);
+
+            overflow: hidden;
+        }
+
+
+        .project-image-frame img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform 0.6s ease;
+        }
+
+
+        .project-image-frame:hover img {
+
+            transform: scale(1.025);
+        }
+
+
+        /* =========================
+           CONTENIDO
+        ========================= */
+
+        .project-content {
+
+            max-width: 460px;
+        }
+
+
+        .project-number {
+
+            display: block;
+
+            margin-bottom: 1rem;
+
+            font-size: 0.6rem;
+
+            letter-spacing: 3px;
+
+            color: var(--text-muted);
+
+            text-transform: uppercase;
+        }
+
+
+        .project-status {
+
+            display: inline-block;
+
+            margin-bottom: 1rem;
+
+            padding: 0.25rem 0.7rem;
+
+            border: 1px solid var(--line-color);
+
+            border-radius: 20px;
+
+            font-size: 0.55rem;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+
+            color: var(--text-muted);
+        }
+
+
+        .project-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 2rem;
+
+            font-weight: 400;
+
+            line-height: 1.25;
+
+            margin-bottom: 0.5rem;
+
+            color: var(--text-dark);
+        }
+
+
+        .project-subtitle {
+
+            font-family: var(--font-serif);
+
+            font-size: 1rem;
+
+            font-style: italic;
+
+            font-weight: 400;
+
+            color: var(--text-medium);
+
+            margin-bottom: 1.5rem;
+        }
+
+
+        .project-year {
+
+            display: block;
+
+            font-size: 0.62rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            color: var(--text-muted);
+
+            margin-bottom: 1.3rem;
+        }
+
+
+        .project-divider {
+
+            width: 35px;
+
+            height: 1px;
+
+            background-color: var(--line-color);
+
+            margin-bottom: 1.5rem;
+        }
+
+
+        .project-description {
+
+            font-size: 0.78rem;
+
+            line-height: 1.95;
+
+            color: var(--text-medium);
+
+            max-width: 440px;
+        }
+
+
+        /* =========================
+           CIERRE
+        ========================= */
+
+        .projects-closing {
+
+            max-width: 650px;
+
+            margin: 0 auto;
+
+            padding: 1rem 6% 8rem;
+
+            text-align: center;
+        }
+
+
+        .projects-closing::before {
+
+            content: "";
+
+            display: block;
+
+            width: 30px;
+
+            height: 1px;
+
+            background-color: var(--line-color);
+
+            margin: 0 auto 1.5rem;
+        }
+
+
+        .projects-closing p {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.1rem;
+
+            font-style: italic;
+
+            line-height: 1.7;
+
+            color: var(--text-medium);
+        }
+
+
+        .back-link {
+
+            display: inline-block;
+
+            margin-top: 1.5rem;
+
+            font-family: var(--font-serif);
+
+            font-size: 0.95rem;
+
+            color: var(--text-dark);
+
+            text-decoration: none;
+
+            transition: color 0.3s ease;
+        }
+
+
+        .back-link:hover {
+
+            color: var(--text-muted);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background-color: var(--footer-color);
+
+            color: #eaded7;
+
+            padding: 5rem 6% 2.5rem;
+        }
+
+
+        .footer-container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns: 1.2fr 1fr;
+
+            gap: 5rem;
+
+            align-items: end;
+        }
+
+
+        .footer-name {
+
+            font-family: var(--font-serif);
+
+            font-size: 2rem;
+
+            font-weight: 400;
+
+            color: #fffaf7;
+
+            margin-bottom: 1rem;
+        }
+
+
+        .footer-description {
+
+            max-width: 520px;
+
+            font-size: 0.78rem;
+
+            color: #d8c9c0;
+
+            line-height: 1.9;
+        }
+
+
+        .footer-info {
+
+            text-align: right;
+        }
+
+
+        .footer-info p {
+
+            margin-bottom: 7px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 0.62rem;
+
+            color: #d8c9c0;
+        }
+
+
+        .footer-bottom {
+
+            max-width: 1200px;
+
+            margin: 3rem auto 0;
+
+            padding-top: 1.5rem;
+
+            border-top: 1px solid rgba(255,255,255,0.2);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 0.6rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            color: #cbbab1;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            header {
+
+                position: relative;
+
+                flex-direction: column;
+
+                gap: 1.5rem;
+            }
+
+
+            nav ul {
+
+                gap: 1.3rem;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .projects-header {
+
+                padding-top: 5rem;
+            }
+
+
+            .project,
+            .project:nth-child(even) {
+
+                grid-template-columns: 1fr;
+
+                gap: 2.8rem;
+
+                margin-bottom: 7rem;
+            }
+
+
+            .project:nth-child(even) .project-image {
+
+                order: 1;
+            }
+
+
+            .project:nth-child(even) .project-content {
+
+                order: 2;
+            }
+
+
+            .project-image-frame {
+
+                max-width: 460px;
+
+                height: 500px;
+            }
+
+
+            .project-content {
+
+                max-width: 600px;
+            }
+
+
+            .footer-container {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-info {
+
+                text-align: left;
+            }
+        }
+
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .projects-header {
+
+                padding: 4rem 7% 3rem;
+            }
+
+
+            .projects-header-inner {
+
+                padding-left: 18px;
+            }
+
+
+            .projects-title {
+
+                font-size: 2.2rem;
+            }
+
+
+            .projects-intro {
+
+                font-size: 0.78rem;
+            }
+
+
+            .projects-container {
+
+                padding: 1rem 7% 5rem;
+            }
+
+
+            .project,
+            .project:nth-child(even) {
+
+                gap: 2rem;
+
+                margin-bottom: 6rem;
+            }
+
+
+            .project-image-frame {
+
+                max-width: 100%;
+
+                height: 390px;
+            }
+
+
+            .project-title {
+
+                font-size: 1.7rem;
+            }
+
+
+            .project-subtitle {
+
+                font-size: 0.95rem;
+            }
+
+
+            .project-description {
+
+                font-size: 0.75rem;
+            }
+
+
+            .projects-closing {
+
+                padding-bottom: 5rem;
+            }
+
+
+            footer {
+
+                padding: 4rem 7% 2rem;
+            }
+
+
+            .footer-container {
+
+                gap: 3rem;
+            }
+
+
+            .footer-bottom {
+
+                flex-direction: column;
+
+                gap: 0.7rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         MENÚ
+    ========================= -->
+
+    <header>
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            María José Ardiles<br>
+            Portafolio
+        </a>
+
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        Inicio
+                    </a>
+                </li>
+
+                <li>
+                    <a href="sobre-mi.html">
+                        Sobre mí
+                    </a>
+                </li>
+
+                <li>
+                    <a href="fotografias.html">
+                        Fotografías
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="proyectos.html"
+                        class="active"
+                    >
+                        Proyectos
+                    </a>
+                </li>
+
+                <li>
+                    <a href="estudio.html">
+                        Estudio
+                    </a>
+                </li>
+
+                <li>
+                    <a href="index.html#contacto">
+                        Contacto
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         CABECERA
+    ========================= -->
+
+    <section class="projects-header">
+
+        <div class="projects-header-inner">
+
+            <span class="projects-tag">
+                Selección de trabajos
+            </span>
+
+            <h1 class="projects-title">
+                Proyectos
+            </h1>
+
+            <p class="projects-intro">
+                Una selección de proyectos desarrollados durante mi
+                formación y procesos de exploración, vinculados al
+                diseño, las materialidades, los relieves y la observación.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROYECTOS
+         MÁS RECIENTE → MÁS ANTIGUO
+    ========================= -->
+
+    <main class="projects-container">
+
+
+        <!-- =========================
+             PROYECTO 01
+             2026
+        ========================= -->
+
+        <article class="project">
+
+            <div class="project-image">
+
+                <div class="project-image-frame">
+
+                    <img
+                        src="Imagenes/proyecto1.jpg"
+                        alt="Nitidez de la intimidad"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+                <span class="project-number">
+                    Proyecto 01
+                </span>
+
+                <span class="project-status">
+                    En proceso
+                </span>
+
+                <h2 class="project-title">
+                    Nitidez de la intimidad
+                </h2>
+
+                <p class="project-subtitle">
+                    Discusión entre la luz y la imagen
+                </p>
+
+                <span class="project-year">
+                    2026
+                </span>
+
+                <div class="project-divider"></div>
+
+                <p class="project-description">
+
+                    Este proyecto busca generar una relación entre
+                    el interior y el exterior a partir de la luz y
+                    la privacidad de la imagen del cuerpo.
+
+                    <br><br>
+
+                    La propuesta plantea que desde el exterior hacia
+                    el interior no sea posible observar directamente,
+                    mientras que desde el interior sí exista la
+                    posibilidad de mirar hacia afuera.
+
+                    <br><br>
+
+                    El proyecto se encuentra actualmente en proceso
+                    de construcción y exploración material.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- =========================
+             PROYECTO 02
+             2026
+        ========================= -->
+
+        <article class="project">
+
+            <div class="project-image">
+
+                <div class="project-image-frame">
+
+                    <img
+                        src="Imagenes/proyecto4.jpg"
+                        alt="Bitácora de viaje"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+                <span class="project-number">
+                    Proyecto 02
+                </span>
+
+                <span class="project-status">
+                    En proceso
+                </span>
+
+                <h2 class="project-title">
+                    Bitácora de viaje
+                </h2>
+
+                <p class="project-subtitle">
+                    Memoria, lugares y experiencias
+                </p>
+
+                <span class="project-year">
+                    2026
+                </span>
+
+                <div class="project-divider"></div>
+
+                <p class="project-description">
+
+                    Bitácora en proceso de realización que busca
+                    registrar la memoria asociada a diferentes lugares
+                    visitados y a las culturas conocidas durante estos
+                    recorridos.
+
+                    <br><br>
+
+                    El proyecto busca establecer relaciones entre
+                    distintos territorios y experiencias, identificando
+                    elementos que puedan conectar lugares aparentemente
+                    diferentes.
+
+                    <br><br>
+
+                    El estudio también incorpora la exploración de
+                    texturas y relieves, área de interés que actualmente
+                    se encuentra en proceso de profundización.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- =========================
+             PROYECTO 03
+             SEGUNDO SEMESTRE 2025
+        ========================= -->
+
+        <article class="project">
+
+            <div class="project-image">
+
+                <div class="project-image-frame">
+
+                    <img
+                        src="Imagenes/proyecto3.jpg"
+                        alt="Estudio de relieves y texturas de San Pedro de Atacama"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+                <span class="project-number">
+                    Proyecto 03
+                </span>
+
+                <h2 class="project-title">
+                    Relieves y texturas
+                </h2>
+
+                <p class="project-subtitle">
+                    Estudio visual de San Pedro de Atacama
+                </p>
+
+                <span class="project-year">
+                    Segundo semestre · 2025
+                </span>
+
+                <div class="project-divider"></div>
+
+                <p class="project-description">
+
+                    Durante el intercambio surge la inquietud de
+                    mostrar una parte de Chile a través de un estudio
+                    de los relieves, las texturas y la historia de
+                    San Pedro de Atacama.
+
+                    <br><br>
+
+                    El proyecto consiste en la creación de una página
+                    web que reúne este estudio mediante una serie de
+                    exploraciones visuales y ejercicios de puntillismo.
+
+                    <br><br>
+
+                    La página busca mostrar cómo las formas, curvas y
+                    relieves del territorio pueden construir un relato
+                    visual sobre un lugar y su historia.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- =========================
+             PROYECTO 04
+             2025
+        ========================= -->
+
+        <article class="project">
+
+            <div class="project-image">
+
+                <div class="project-image-frame">
+
+                    <img
+                        src="Imagenes/proyecto5.jpg"
+                        alt="Proyecto de educación artística"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+                <span class="project-number">
+                    Proyecto 04
+                </span>
+
+                <h2 class="project-title">
+                    Mundo ideal
+                </h2>
+
+                <p class="project-subtitle">
+                    Exploración artística para niños
+                </p>
+
+                <span class="project-year">
+                    Durante el intercambio · 2025
+                </span>
+
+                <div class="project-divider"></div>
+
+                <p class="project-description">
+
+                    Proyecto de educación artística dirigido
+                    principalmente a niños entre 3 y 7 años.
+
+                    <br><br>
+
+                    La propuesta busca que los niños puedan expresar
+                    sus ideas y construir su propio mundo ideal a
+                    través del dibujo, utilizando trazos libres y
+                    diferentes materialidades como herramientas de
+                    exploración.
+
+                    <br><br>
+
+                    A través de estos ejercicios, los niños pueden
+                    experimentar con formas, líneas y composiciones
+                    sin una estructura previamente definida,
+                    permitiendo que sus propias ideas guíen el proceso.
+
+                    <br><br>
+
+                    Posteriormente, estas representaciones son
+                    interpretadas y llevadas a acuarela, generando
+                    una nueva lectura visual de aquello que los niños
+                    imaginaron y representaron.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- =========================
+             PROYECTO 05
+             PRIMER SEMESTRE 2025
+        ========================= -->
+
+        <article class="project">
+
+            <div class="project-image">
+
+                <div class="project-image-frame">
+
+                    <img
+                        src="Imagenes/proyecto2.jpg"
+                        alt="Curvas Ancestrales"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+                <span class="project-number">
+                    Proyecto 05
+                </span>
+
+                <h2 class="project-title">
+                    Curvas Ancestrales
+                </h2>
+
+                <p class="project-subtitle">
+                    Fusión de modernidad y tradición en cerámica
+                </p>
+
+                <span class="project-year">
+                    Primer semestre · 2025
+                </span>
+
+                <div class="project-divider"></div>
+
+                <p class="project-description">
+
+                    Proyecto desarrollado en cerámica que busca
+                    construir una relación entre lo antiguo y lo
+                    contemporáneo.
+
+                    <br><br>
+
+                    A partir del estudio de patrones Diaguitas se
+                    exploraron y extrajeron formas que posteriormente
+                    fueron llevadas a la cerámica para construir
+                    relieves y pequeñas curvaturas sobre la superficie.
+
+                    <br><br>
+
+                    El proyecto se centra en cómo un lenguaje visual
+                    de origen tradicional puede ser reinterpretado
+                    mediante una materialidad y una propuesta
+                    contemporánea.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+    </main>
+
+
+    <!-- =========================
+         CIERRE
+    ========================= -->
+
+    <section class="projects-closing">
+
+        <p>
+            Una selección de procesos, exploraciones y proyectos
+            que forman parte de mi recorrido en diseño.
+        </p>
+
+        <a
+            href="index.html"
+            class="back-link"
+        >
+            ← Volver al portafolio
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer id="contacto">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h2 class="footer-name">
+                    María José Ardiles
+                </h2>
+
+                <p class="footer-description">
+
+                    Portafolio personal que reúne proyectos de diseño,
+                    procesos creativos, exploraciones materiales,
+                    registros y trabajos desarrollados durante
+                    mi formación académica.
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <p>
+                    Estudiante de último año
+                </p>
+
+                <p>
+                    Diseño de Objetos Materiales
+                </p>
+
+                <p>
+                    Pontificia Universidad Católica de Valparaíso
+                </p>
+
+                <p>
+                    Chile · 2026
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                Portafolio · María José Ardiles
+            </span>
+
+            <span>
+                2026
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

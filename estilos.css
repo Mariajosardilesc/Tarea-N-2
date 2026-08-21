@@ -1,0 +1,90 @@
+/* =========================
+   CONTENEDOR DE FOTOGRAFÍAS
+========================= */
+
+.gallery {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   GRUPOS DE FOTOS
+========================= */
+
+.photo-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+
+/* =========================
+   FOTOGRAFÍAS
+========================= */
+
+.photo {
+    width: 100%;
+}
+
+
+/* Todas las fotos tienen
+   exactamente el mismo formato */
+
+.photo-frame {
+    width: 100%;
+    height: 420px;
+    background: #f3ece8;
+    overflow: hidden;
+}
+
+
+/* Todas las fotografías
+   se adaptan al formato vertical */
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+
+    /* COLOR NATURAL */
+    filter: none;
+
+    transition: transform 0.5s ease;
+}
+
+
+/* Pequeño efecto al pasar el mouse */
+
+.photo-frame:hover img {
+    transform: scale(1.02);
+}
+
+
+/* =========================
+   TÍTULO FOTOGRAFÍAS
+========================= */
+
+.intro h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+
+/* =========================
+   TEXTO DE INTRODUCCIÓN
+========================= */
+
+.intro p {
+    max-width: 540px;
+    color: var(--soft);
+    font-size: .78rem;
+    line-height: 1.9;
+}

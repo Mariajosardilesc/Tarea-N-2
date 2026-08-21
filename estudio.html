@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Estudios — María José Ardiles
+    </title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        :root {
+
+            --bg-color: #fcf8f5;
+            --box-color: #ebdcd3;
+            --text-dark: #4e3b34;
+            --text-medium: #77655d;
+            --text-muted: #9b8a81;
+            --line-color: #d8c9c0;
+            --footer-color: #5d4037;
+            --white: #ffffff;
+
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+
+        * {
+
+            margin: 0;
+            padding: 0;
+
+            box-sizing: border-box;
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            background-color: var(--bg-color);
+
+            color: var(--text-dark);
+
+            font-family: var(--font-sans);
+
+            line-height: 1.8;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           MENÚ SUPERIOR
+        ========================== */
+
+        header {
+
+            width: 100%;
+
+            padding: 2.5rem 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.1rem;
+
+            font-weight: 500;
+
+            color: var(--text-dark);
+
+            line-height: 1.3;
+
+            letter-spacing: -0.2px;
+
+            text-decoration: none;
+        }
+
+
+        nav ul {
+
+            display: flex;
+
+            list-style: none;
+
+            gap: 2.5rem;
+        }
+
+
+        nav ul li a {
+
+            text-decoration: none;
+
+            color: var(--text-muted);
+
+            font-size: 0.85rem;
+
+            font-weight: 400;
+
+            letter-spacing: 0.5px;
+
+            transition: color 0.3s ease;
+        }
+
+
+        nav ul li a:hover,
+        nav ul li a.active {
+
+            color: var(--text-dark);
+        }
+
+
+        /* =========================
+           CABECERA
+        ========================== */
+
+        .about-hero {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 13rem 6% 5rem 6%;
+        }
+
+
+        .about-header {
+
+            border-left: 1px solid var(--line-color);
+
+            padding-left: 28px;
+
+            max-width: 850px;
+        }
+
+
+        .about-tag {
+
+            display: block;
+
+            margin-bottom: 12px;
+
+            font-size: 0.7rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 5px;
+
+            color: var(--text-muted);
+        }
+
+
+        .about-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 4rem;
+
+            line-height: 1.1;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+
+            margin-bottom: 1.5rem;
+        }
+
+
+        .about-intro {
+
+            max-width: 720px;
+
+            font-size: 1.05rem;
+
+            color: var(--text-medium);
+
+            line-height: 1.9;
+        }
+
+
+        /* =========================
+           CONTENIDO
+        ========================== */
+
+        .studies-content {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 2rem 6% 9rem 6%;
+        }
+
+
+        /* =========================
+           FORMACIÓN
+        ========================== */
+
+        .academic-intro {
+
+            display: grid;
+
+            grid-template-columns: 1.7fr 0.8fr;
+
+            gap: 8rem;
+
+            margin-bottom: 7rem;
+        }
+
+
+        .academic-block {
+
+            max-width: 760px;
+        }
+
+
+        .study-label {
+
+            display: block;
+
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+
+            font-size: 0.65rem;
+
+            color: var(--text-muted);
+
+            margin-bottom: 1rem;
+        }
+
+
+        .academic-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.4rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+
+            margin-bottom: 0.8rem;
+        }
+
+
+        .academic-text {
+
+            font-size: 0.85rem;
+
+            line-height: 1.9;
+
+            color: var(--text-medium);
+        }
+
+
+        /* =========================
+           TALLERES
+        ========================== */
+
+        .workshops-header {
+
+            border-left: 1px solid var(--line-color);
+
+            padding-left: 28px;
+
+            margin-bottom: 4rem;
+        }
+
+
+        .workshops-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 2.4rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+        }
+
+
+        /* =========================
+           CICLOS
+        ========================== */
+
+        .cycle {
+
+            margin-bottom: 5rem;
+        }
+
+
+        .cycle-header {
+
+            margin-bottom: 2rem;
+        }
+
+
+        .cycle-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.5rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+
+            padding-bottom: 1rem;
+
+            border-bottom: 1px solid var(--line-color);
+        }
+
+
+        /* =========================
+           AÑOS
+        ========================== */
+
+        .year-group {
+
+            display: grid;
+
+            grid-template-columns: 100px 1fr;
+
+            gap: 30px;
+
+            padding: 2.5rem 0;
+
+            border-bottom: 1px solid rgba(216,201,192,0.65);
+        }
+
+
+        .year {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.3rem;
+
+            color: var(--text-muted);
+
+            padding-top: 2px;
+        }
+
+
+        .workshops-list {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 2rem;
+        }
+
+
+        .workshop {
+
+            max-width: 700px;
+        }
+
+
+        .workshop h4 {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.2rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+
+            margin-bottom: 0.25rem;
+        }
+
+
+        .workshop p {
+
+            font-size: 0.8rem;
+
+            line-height: 1.8;
+
+            color: var(--text-medium);
+        }
+
+
+        /* =========================
+           INTERCAMBIO
+        ========================== */
+
+        .exchange {
+
+            margin-top: 1.5rem;
+
+            padding-left: 130px;
+
+            padding-top: 1.5rem;
+        }
+
+
+        .exchange p {
+
+            font-size: 0.75rem;
+
+            color: var(--text-muted);
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           TITULACIÓN
+        ========================== */
+
+        .thesis {
+
+            margin-top: 5rem;
+
+            padding-top: 3rem;
+
+            border-top: 1px solid var(--line-color);
+        }
+
+
+        .thesis-content {
+
+            display: grid;
+
+            grid-template-columns: 100px 1fr;
+
+            gap: 30px;
+
+            margin-top: 1rem;
+        }
+
+
+        .thesis-year {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.3rem;
+
+            color: var(--text-muted);
+        }
+
+
+        .thesis-info h4 {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.2rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+
+            margin-bottom: 0.25rem;
+        }
+
+
+        .thesis-info p {
+
+            font-size: 0.8rem;
+
+            color: var(--text-medium);
+        }
+
+
+        /* =========================
+           VOLVER
+        ========================== */
+
+        .back-section {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 0 6% 6rem 6%;
+        }
+
+
+        .back-link {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            color: var(--text-dark);
+
+            font-size: 0.72rem;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            border-bottom: 1px solid var(--line-color);
+
+            padding-bottom: 5px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+
+            background-color: var(--footer-color);
+
+            color: #eaded7;
+
+            padding: 5rem 6% 2.5rem 6%;
+        }
+
+
+        .footer-container {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns: 1.2fr 1fr;
+
+            gap: 5rem;
+
+            align-items: end;
+        }
+
+
+        .footer-name {
+
+            font-family: var(--font-serif);
+
+            font-size: 2rem;
+
+            font-weight: 400;
+
+            color: #fffaf7;
+
+            margin-bottom: 1rem;
+        }
+
+
+        .footer-description {
+
+            max-width: 520px;
+
+            font-size: 0.82rem;
+
+            color: #d8c9c0;
+
+            line-height: 1.9;
+        }
+
+
+        .footer-info {
+
+            text-align: right;
+        }
+
+
+        .footer-info p {
+
+            margin-bottom: 7px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 0.68rem;
+
+            color: #d8c9c0;
+        }
+
+
+        .footer-bottom {
+
+            max-width: 1400px;
+
+            margin: 3rem auto 0 auto;
+
+            padding-top: 1.5rem;
+
+            border-top: 1px solid rgba(255,255,255,0.2);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 0.65rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            color: #cbbab1;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 968px) {
+
+            header {
+
+                position: relative;
+
+                flex-direction: column;
+
+                gap: 1.5rem;
+            }
+
+
+            nav ul {
+
+                gap: 1.3rem;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .about-hero {
+
+                padding-top: 6rem;
+            }
+
+
+            .about-title {
+
+                font-size: 3rem;
+            }
+
+
+            .academic-intro {
+
+                grid-template-columns: 1fr;
+
+                gap: 4rem;
+            }
+
+
+            .year-group {
+
+                grid-template-columns: 80px 1fr;
+            }
+
+
+            .exchange {
+
+                padding-left: 110px;
+            }
+
+
+            .thesis-content {
+
+                grid-template-columns: 80px 1fr;
+            }
+
+
+            .footer-container {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-info {
+
+                text-align: left;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .about-title {
+
+                font-size: 2.6rem;
+            }
+
+
+            .about-header {
+
+                padding-left: 20px;
+            }
+
+
+            .year-group {
+
+                grid-template-columns: 1fr;
+
+                gap: 1rem;
+            }
+
+
+            .exchange {
+
+                padding-left: 0;
+            }
+
+
+            .thesis-content {
+
+                grid-template-columns: 1fr;
+
+                gap: 1rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MENÚ SUPERIOR
+========================== -->
+
+<header>
+
+    <a href="index.html" class="logo">
+
+        María José Ardiles<br>
+
+        Portafolio
+
+    </a>
+
+
+    <nav>
+
+        <ul>
+
+            <li>
+                <a href="index.html">
+                    Inicio
+                </a>
+            </li>
+
+
+            <li>
+                <a href="sobre-mi.html">
+                    Sobre mí
+                </a>
+            </li>
+
+
+            <li>
+                <a href="index.html#trabajos">
+                    Trabajos
+                </a>
+            </li>
+
+
+            <li>
+                <a href="estudio.html" class="active">
+                    Estudio
+                </a>
+            </li>
+
+
+            <li>
+                <a href="index.html#fotografias">
+                    Fotografías
+                </a>
+            </li>
+
+
+            <li>
+                <a href="index.html#contacto">
+                    Contacto
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     CABECERA
+========================== -->
+
+<section class="about-hero">
+
+    <div class="about-header">
+
+        <span class="about-tag">
+            Formación académica
+        </span>
+
+
+        <h1 class="about-title">
+            Estudios
+        </h1>
+
+
+        <p class="about-intro">
+
+            Formación en Diseño de Objetos Materiales a través
+            de distintos talleres, experiencias académicas y
+            procesos de exploración disciplinar.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTENIDO
+========================== -->
+
+<main class="studies-content">
+
+
+    <!-- =========================
+         FORMACIÓN
+    ========================== -->
+
+    <section class="academic-intro">
+
+
+        <div class="academic-block">
+
+            <span class="study-label">
+                Formación académica
+            </span>
+
+
+            <h2 class="academic-title">
+                Pontificia Universidad Católica de Valparaíso
+            </h2>
+
+
+            <p class="academic-text">
+
+                Diseño de Objetos Materiales
+                <br>
+                2022 — actualidad
+
+            </p>
+
+        </div>
+
+
+        <div class="academic-block">
+
+            <span class="study-label">
+                Trayectoria
+            </span>
+
+
+            <h2 class="academic-title">
+                Diseño de Objetos Materiales
+            </h2>
+
+
+            <p class="academic-text">
+
+                Formación desarrollada mediante distintos talleres
+                vinculados al diseño, la materialidad, la observación,
+                el espacio y el desarrollo de proyectos.
+
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         TALLERES
+    ========================== -->
+
+    <section class="workshops-section">
+
+
+        <div class="workshops-header">
+
+            <span class="study-label">
+                Formación académica
+            </span>
+
+
+            <h2 class="workshops-title">
+                Talleres
+            </h2>
+
+        </div>
+
+
+        <!-- =========================
+             CICLO DEL OFICIO
+        ========================== -->
+
+        <div class="cycle">
+
+            <div class="cycle-header">
+
+                <h3 class="cycle-title">
+                    Ciclo del Oficio
+                </h3>
+
+            </div>
+
+
+            <!-- 2022 -->
+
+            <div class="year-group">
+
+                <div class="year">
+                    2022
+                </div>
+
+
+                <div class="workshops-list">
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Taller de Observación Fundamento y Forma
+                        </h4>
+
+
+                        <p>
+
+                            Juan Carlos Jeldes, Michèle Wilkomirsky,
+                            Vanessa Siviero, Francisca Álvarez Escobar,
+                            Catalina López, David Silva Bernales,
+                            Fernanda Talamilla P.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Taller Luz y Color
+                        </h4>
+
+
+                        <p>
+                            Alejandro Garretón, Isidora Correa
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- 2023 -->
+
+            <div class="year-group">
+
+                <div class="year">
+                    2023
+                </div>
+
+
+                <div class="workshops-list">
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Taller del Habitar
+                        </h4>
+
+
+                        <p>
+                            Alfred Thiers, David Silva Bernales
+                        </p>
+
+                    </div>
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Taller del Habitáculo
+                        </h4>
+
+
+                        <p>
+                            Alfred Thiers, Matilde Croxatto Ullrich
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             CICLO DISCIPLINAR
+        ========================== -->
+
+        <div class="cycle">
+
+            <div class="cycle-header">
+
+                <h3 class="cycle-title">
+                    Ciclo Disciplinar
+                </h3>
+
+            </div>
+
+
+            <!-- 2024 -->
+
+            <div class="year-group">
+
+                <div class="year">
+                    2024
+                </div>
+
+
+                <div class="workshops-list">
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Taller Algoritmos Cinéticos
+                        </h4>
+
+
+                        <p>
+                            Arturo Chicano, Andrés Aliaga Chandía
+                        </p>
+
+                    </div>
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Taller de Espacios Expositivos
+                        </h4>
+
+
+                        <p>
+                            Marcelo Araya, Natalia Duimovic
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- 2025 -->
+
+            <div class="year-group">
+
+                <div class="year">
+                    2025
+                </div>
+
+
+                <div class="workshops-list">
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Taller de Personas y Territorios
+                        </h4>
+
+
+                        <p>
+                            Daniela Salgado, Alondra Zamorano
+                        </p>
+
+                    </div>
+
+
+                    <div class="workshop">
+
+                        <h4>
+                            Diseño de Medios Digitales
+                        </h4>
+
+
+                        <p>
+                            Facultad de Bellas Artes · Universidad de Granada, España
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERCAMBIO -->
+
+            <div class="exchange">
+
+                <p>
+                    Intercambio estudiantil · Facultad de Bellas Artes ·
+                    Universidad de Granada, España · 2025 — 2026
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             TALLER DE TITULACIÓN
+        ========================== -->
+
+        <div class="thesis">
+
+
+            <span class="study-label">
+                Proyecto de título
+            </span>
+
+
+            <div class="thesis-content">
+
+
+                <div class="thesis-year">
+                    2026
+                </div>
+
+
+                <div class="thesis-info">
+
+                    <h4>
+                        Taller de Titulación
+                    </h4>
+
+
+                    <p>
+                        Alfred Thiers
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================
+     VOLVER AL INICIO
+========================== -->
+
+<div class="back-section">
+
+    <a
+        href="index.html"
+        class="back-link"
+    >
+
+        ← Volver al inicio
+
+    </a>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================== -->
+
+<footer id="contacto">
+
+
+    <div class="footer-container">
+
+
+        <div>
+
+            <h2 class="footer-name">
+                María José Ardiles
+            </h2>
+
+
+            <p class="footer-description">
+
+                Portafolio personal que reúne proyectos de diseño,
+                procesos creativos, exploraciones materiales,
+                registros y trabajos desarrollados durante
+                mi formación académica.
+
+            </p>
+
+        </div>
+
+
+        <div class="footer-info">
+
+            <p>
+                Estudiante de último año
+            </p>
+
+
+            <p>
+                Diseño de Objetos Materiales
+            </p>
+
+
+            <p>
+                Pontificia Universidad Católica de Valparaíso
+            </p>
+
+
+            <p>
+                Chile · 2026
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            Portafolio · María José Ardiles
+        </span>
+
+
+        <span>
+            2026
+        </span>
+
+    </div>
+
+
+</footer>
+
+
+</body>
+
+</html>

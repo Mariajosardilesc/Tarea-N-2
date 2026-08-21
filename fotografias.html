@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Fotografías — María José Ardiles</title>
+
+
+    <!-- =========================
+         FUENTES
+    ========================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =========================
+           VARIABLES
+        ========================= */
+
+        :root {
+
+            --bg-color: #fcf8f5;
+
+            --box-color: #f3ece8;
+
+            --text-dark: #4e3b34;
+
+            --text-medium: #77655d;
+
+            --text-muted: #9b8a81;
+
+            --line-color: #d8c9c0;
+
+            --footer-color: #5d4037;
+
+            --font-serif: 'Playfair Display', serif;
+
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            background-color: var(--bg-color);
+
+            color: var(--text-dark);
+
+            font-family: var(--font-sans);
+
+            line-height: 1.8;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           MENÚ SUPERIOR
+        ========================= */
+
+        header {
+
+            width: 100%;
+
+            padding: 2.5rem 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.1rem;
+
+            font-weight: 500;
+
+            color: var(--text-dark);
+
+            line-height: 1.3;
+
+            letter-spacing: -0.2px;
+
+            text-decoration: none;
+        }
+
+
+        nav ul {
+
+            display: flex;
+
+            list-style: none;
+
+            gap: 2.5rem;
+        }
+
+
+        nav ul li a {
+
+            text-decoration: none;
+
+            color: var(--text-muted);
+
+            font-size: 0.85rem;
+
+            font-weight: 400;
+
+            letter-spacing: 0.5px;
+
+            transition: color 0.3s ease;
+        }
+
+
+        nav ul li a:hover,
+        nav ul li a.active {
+
+            color: var(--text-dark);
+        }
+
+
+        /* =========================
+           CABECERA
+        ========================= */
+
+        .photo-hero {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 13rem 6% 3rem 6%;
+        }
+
+
+        .photo-header {
+
+            border-left: 1px solid var(--line-color);
+
+            padding-left: 28px;
+
+            max-width: 850px;
+        }
+
+
+        .photo-tag {
+
+            display: block;
+
+            margin-bottom: 10px;
+
+            font-size: 0.68rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 5px;
+
+            color: var(--text-muted);
+        }
+
+
+        /* =========================
+           TÍTULO
+        ========================= */
+
+        .photo-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 2.5rem;
+
+            line-height: 1.1;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+
+            margin-bottom: 1rem;
+        }
+
+
+        .photo-intro {
+
+            max-width: 680px;
+
+            font-size: 0.95rem;
+
+            color: var(--text-medium);
+
+            line-height: 1.9;
+        }
+
+
+        /* =========================
+           GALERÍA
+        ========================= */
+
+        .gallery {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 1rem 5% 7rem 5%;
+        }
+
+
+        /* =========================
+           GRUPOS DE FOTOGRAFÍAS
+        ========================= */
+
+        .photo-group {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 2.5rem;
+
+            margin-bottom: 3.8rem;
+        }
+
+
+        /* =========================
+           FOTOGRAFÍA
+        ========================= */
+
+        .photo {
+
+            min-width: 0;
+        }
+
+
+        /*
+            TODAS LAS FOTOS TIENEN
+            EL MISMO FORMATO VERTICAL.
+        */
+
+        .photo-frame {
+
+            width: 100%;
+
+            aspect-ratio: 3 / 4;
+
+            background-color: var(--box-color);
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        /*
+            La imagen llena completamente
+            el marco vertical.
+        */
+
+        .photo-frame img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            display: block;
+
+            filter: none;
+
+            transition: transform 0.5s ease;
+        }
+
+
+        .photo:hover .photo-frame img {
+
+            transform: scale(1.02);
+        }
+
+
+        /* =========================
+           PIE DE FOTO
+        ========================= */
+
+        .caption {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: baseline;
+
+            margin-top: 0.65rem;
+
+            padding-bottom: 0.5rem;
+
+            border-bottom: 1px solid var(--line-color);
+        }
+
+
+        .caption-name {
+
+            font-family: var(--font-serif);
+
+            font-size: 0.95rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+        }
+
+
+        .caption-number {
+
+            font-size: 0.58rem;
+
+            color: var(--text-muted);
+
+            letter-spacing: 1.5px;
+        }
+
+
+        /* =========================
+           FRASES ENTRE FOTOGRAFÍAS
+        ========================= */
+
+        .quote {
+
+            max-width: 560px;
+
+            margin: 0 auto 4rem;
+
+            text-align: center;
+
+            padding: 0 1rem;
+        }
+
+
+        .quote::before {
+
+            content: "";
+
+            display: block;
+
+            width: 28px;
+
+            height: 1px;
+
+            background-color: var(--line-color);
+
+            margin: 0 auto 1.1rem;
+        }
+
+
+        .quote p {
+
+            font-family: var(--font-serif);
+
+            font-size: 0.95rem;
+
+            font-style: italic;
+
+            line-height: 1.7;
+
+            color: var(--text-medium);
+        }
+
+
+        .quote span {
+
+            display: block;
+
+            margin-top: 0.5rem;
+
+            font-size: 0.58rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2.2px;
+
+            color: var(--text-muted);
+        }
+
+
+        /* =========================
+           CIERRE
+        ========================= */
+
+        .closing {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 1rem 6% 7rem;
+
+            text-align: center;
+        }
+
+
+        .closing p {
+
+            max-width: 600px;
+
+            margin: 0 auto;
+
+            font-family: var(--font-serif);
+
+            font-size: 1.15rem;
+
+            font-style: italic;
+
+            line-height: 1.7;
+
+            color: var(--text-dark);
+        }
+
+
+        .back {
+
+            display: inline-block;
+
+            margin-top: 1.5rem;
+
+            font-family: var(--font-serif);
+
+            font-size: 1rem;
+
+            color: var(--text-dark);
+
+            text-decoration: none;
+
+            transition:
+                color 0.3s ease,
+                transform 0.3s ease;
+        }
+
+
+        .back:hover {
+
+            color: var(--text-muted);
+
+            transform: translateX(-4px);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background-color: var(--footer-color);
+
+            color: #eaded7;
+
+            padding: 5rem 6% 2.5rem 6%;
+        }
+
+
+        .footer-container {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns: 1.2fr 1fr;
+
+            gap: 5rem;
+
+            align-items: end;
+        }
+
+
+        .footer-name {
+
+            font-family: var(--font-serif);
+
+            font-size: 2rem;
+
+            font-weight: 400;
+
+            color: #fffaf7;
+
+            margin-bottom: 1rem;
+        }
+
+
+        .footer-description {
+
+            max-width: 520px;
+
+            font-size: 0.82rem;
+
+            color: #d8c9c0;
+
+            line-height: 1.9;
+        }
+
+
+        .footer-info {
+
+            text-align: right;
+        }
+
+
+        .footer-info p {
+
+            margin-bottom: 7px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 0.68rem;
+
+            color: #d8c9c0;
+        }
+
+
+        .footer-bottom {
+
+            max-width: 1400px;
+
+            margin: 3rem auto 0 auto;
+
+            padding-top: 1.5rem;
+
+            border-top:
+                1px solid rgba(255,255,255,0.2);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 0.65rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            color: #cbbab1;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 968px) {
+
+            header {
+
+                position: relative;
+
+                flex-direction: column;
+
+                gap: 1.5rem;
+            }
+
+
+            nav ul {
+
+                gap: 1.3rem;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .photo-hero {
+
+                padding-top: 6rem;
+            }
+
+
+            .photo-title {
+
+                font-size: 2.3rem;
+            }
+
+
+            .photo-group {
+
+                gap: 2rem;
+            }
+
+
+            .footer-container {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-info {
+
+                text-align: left;
+            }
+        }
+
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .photo-hero {
+
+                padding:
+                    5rem
+                    6%
+                    3rem
+                    6%;
+            }
+
+
+            .photo-header {
+
+                padding-left: 20px;
+            }
+
+
+            .photo-title {
+
+                font-size: 2.2rem;
+            }
+
+
+            .photo-intro {
+
+                font-size: 0.88rem;
+            }
+
+
+            .gallery {
+
+                padding:
+                    1rem
+                    6%
+                    5rem
+                    6%;
+            }
+
+
+            .photo-group {
+
+                grid-template-columns: 1fr;
+
+                gap: 2.5rem;
+
+                margin-bottom: 3.5rem;
+            }
+
+
+            .photo-frame {
+
+                aspect-ratio: 3 / 4;
+            }
+
+
+            .caption-name {
+
+                font-size: 0.95rem;
+            }
+
+
+            .quote {
+
+                margin-bottom: 3.5rem;
+            }
+
+
+            .quote p {
+
+                font-size: 0.92rem;
+            }
+
+
+            .closing {
+
+                padding-bottom: 5rem;
+            }
+
+
+            .footer-container {
+
+                gap: 3rem;
+            }
+
+
+            .footer-bottom {
+
+                flex-direction: column;
+
+                gap: 0.7rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         MENÚ
+    ========================= -->
+
+    <header>
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            María José Ardiles<br>
+            Portafolio
+        </a>
+
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        Inicio
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="sobre-mi.html">
+                        Sobre mí
+                    </a>
+                </li>
+
+
+                <li>
+                    <a
+                        href="fotografias.html"
+                        class="active"
+                    >
+                        Fotografías
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="index.html#trabajos">
+                        Proyectos
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="estudio.html">
+                        Estudio
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="index.html#contacto">
+                        Contacto
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         CABECERA
+    ========================= -->
+
+    <section class="photo-hero">
+
+        <div class="photo-header">
+
+            <span class="photo-tag">
+                Registro visual
+            </span>
+
+
+            <h1 class="photo-title">
+                Fotografías
+            </h1>
+
+
+            <p class="photo-intro">
+                Una colección de lugares, recorridos y momentos
+                observados durante distintos viajes, como una forma
+                de registrar atmósferas, detalles y experiencias.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GALERÍA
+    ========================= -->
+
+    <main class="gallery">
+
+
+        <!-- =========================
+             GRUPO 01
+        ========================= -->
+
+        <section class="photo-group">
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/sahara.jpg"
+                        alt="Fotografía del Sahara"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Sahara
+                    </span>
+
+                    <span class="caption-number">
+                        01
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/marruecos2.jpg"
+                        alt="Fotografía de Marruecos"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Marruecos
+                    </span>
+
+                    <span class="caption-number">
+                        02
+                    </span>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- FRASE -->
+
+        <div class="quote">
+
+            <p>
+                “Hay lugares que permanecen en la memoria
+                mucho después de haberlos dejado.”
+            </p>
+
+            <span>
+                Recuerdos de viaje
+            </span>
+
+        </div>
+
+
+        <!-- =========================
+             GRUPO 02
+        ========================= -->
+
+        <section class="photo-group">
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/roma%20byn.jpg"
+                        alt="Fotografía de Roma en blanco y negro"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Roma · B/N
+                    </span>
+
+                    <span class="caption-number">
+                        03
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/roma2.jpg"
+                        alt="Fotografía de Roma"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Roma
+                    </span>
+
+                    <span class="caption-number">
+                        04
+                    </span>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- FRASE -->
+
+        <div class="quote">
+
+            <p>
+                “A veces basta detenerse para descubrir
+                algo que antes no habíamos visto.”
+            </p>
+
+            <span>
+                Mirar · observar · recordar
+            </span>
+
+        </div>
+
+
+        <!-- =========================
+             GRUPO 03
+        ========================= -->
+
+        <section class="photo-group">
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/barcelona.jpg"
+                        alt="Fotografía de Barcelona"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Barcelona
+                    </span>
+
+                    <span class="caption-number">
+                        05
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/barcelona1.jpg"
+                        alt="Fotografía de Barcelona"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Barcelona
+                    </span>
+
+                    <span class="caption-number">
+                        06
+                    </span>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- FRASE -->
+
+        <div class="quote">
+
+            <p>
+                “Coleccionar instantes también es
+                una manera de viajar.”
+            </p>
+
+            <span>
+                Registro personal
+            </span>
+
+        </div>
+
+
+        <!-- =========================
+             GRUPO 04
+        ========================= -->
+
+        <section class="photo-group">
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/granada.jpg"
+                        alt="Fotografía de Granada"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Granada
+                    </span>
+
+                    <span class="caption-number">
+                        07
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <article class="photo">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Imagenes/granada1.jpg"
+                        alt="Fotografía de Granada"
+                    >
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-name">
+                        Granada
+                    </span>
+
+                    <span class="caption-number">
+                        08
+                    </span>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================
+         CIERRE
+    ========================= -->
+
+    <section class="closing">
+
+        <p>
+            “Pequeños fragmentos de lugares
+            que alguna vez se cruzaron en el camino.”
+        </p>
+
+
+        <a
+            href="index.html"
+            class="back"
+        >
+            ← Volver al portafolio
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer id="contacto">
+
+        <div class="footer-container">
+
+
+            <div>
+
+                <h2 class="footer-name">
+                    María José Ardiles
+                </h2>
+
+
+                <p class="footer-description">
+                    Portafolio personal que reúne proyectos de diseño,
+                    procesos creativos, exploraciones materiales,
+                    registros y trabajos desarrollados durante
+                    mi formación académica.
+                </p>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <p>
+                    Estudiante de último año
+                </p>
+
+
+                <p>
+                    Diseño de Objetos Materiales
+                </p>
+
+
+                <p>
+                    Pontificia Universidad Católica de Valparaíso
+                </p>
+
+
+                <p>
+                    Chile · 2026
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                Portafolio · María José Ardiles
+            </span>
+
+
+            <span>
+                2026
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>María José Ardiles — Portafolio Personal</title>
+
+    <!-- FUENTES -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =========================
+           VARIABLES
+        ========================= */
+
+        :root {
+
+            --bg-color: #fcf8f5;
+
+            --box-color: #ebdcd3;
+
+            --text-dark: #4e3b34;
+
+            --text-medium: #77655d;
+
+            --text-muted: #9b8a81;
+
+            --line-color: #d8c9c0;
+
+            --footer-color: #5d4037;
+
+            --white: #ffffff;
+
+            --font-serif: 'Playfair Display', serif;
+
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            background-color: var(--bg-color);
+
+            color: var(--text-dark);
+
+            font-family: var(--font-sans);
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           MENÚ SUPERIOR
+        ========================= */
+
+        header {
+
+            width: 100%;
+
+            padding: 2.5rem 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.1rem;
+
+            font-weight: 500;
+
+            color: var(--text-dark);
+
+            line-height: 1.3;
+
+            letter-spacing: -0.2px;
+
+            text-decoration: none;
+        }
+
+
+        nav ul {
+
+            display: flex;
+
+            list-style: none;
+
+            gap: 2.5rem;
+        }
+
+
+        nav ul li a {
+
+            text-decoration: none;
+
+            color: var(--text-muted);
+
+            font-size: 0.85rem;
+
+            font-weight: 400;
+
+            transition: color 0.3s ease;
+        }
+
+
+        nav ul li a:hover,
+        nav ul li a.active {
+
+            color: var(--text-dark);
+        }
+
+
+        /* ==================================================
+           INICIO
+           Presentación minimalista
+        ================================================== */
+
+        .hero-section {
+
+            min-height: 100vh;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 9rem 8% 6rem;
+
+            display: grid;
+
+            grid-template-columns: 0.9fr 1fr;
+
+            align-items: center;
+
+            column-gap: 10%;
+
+            position: relative;
+        }
+
+
+        /* =========================
+           IMAGEN
+        ========================= */
+
+        .hero-image-container {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+
+        /*
+         * La imagen ahora está directamente
+         * sobre el fondo.
+         */
+
+        .image-bg-box {
+
+            width: min(330px, 100%);
+
+            height: 430px;
+
+            position: relative;
+        }
+
+
+        .image-bg-box img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            box-shadow: 0 14px 35px rgba(78, 59, 52, 0.06);
+        }
+
+
+        /* =========================
+           TEXTO
+        ========================= */
+
+        .hero-content {
+
+            max-width: 520px;
+
+            padding-top: 1rem;
+        }
+
+
+        .hero-tag {
+
+            display: block;
+
+            margin-bottom: 1.3rem;
+
+            font-size: 0.67rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 4px;
+
+            color: var(--text-muted);
+        }
+
+
+        /*
+         * Título considerablemente más pequeño.
+         */
+
+        .hero-title {
+
+            font-family: var(--font-serif);
+
+            font-size: clamp(2.6rem, 3.6vw, 3.5rem);
+
+            font-weight: 400;
+
+            line-height: 1.12;
+
+            letter-spacing: -0.7px;
+
+            color: var(--text-dark);
+
+            margin-bottom: 1.5rem;
+        }
+
+
+        .hero-description {
+
+            max-width: 410px;
+
+            font-size: 0.9rem;
+
+            font-weight: 300;
+
+            color: var(--text-medium);
+
+            line-height: 1.9;
+
+            margin-bottom: 2rem;
+        }
+
+
+        /* =========================
+           BOTÓN
+        ========================= */
+
+        .link-sobre-mi {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            font-family: var(--font-serif);
+
+            font-size: 1rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+
+            text-decoration: none;
+
+            transition:
+                color 0.3s ease,
+                gap 0.3s ease;
+        }
+
+
+        .link-sobre-mi:hover {
+
+            color: var(--text-muted);
+
+            gap: 14px;
+        }
+
+
+        /* =========================
+           FOTOGRAFÍAS
+        ========================= */
+
+        .photography-section {
+
+            padding: 8rem 5%;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            border-top: 1px solid rgba(140,126,118,0.2);
+        }
+
+
+        .section-header {
+
+            margin-bottom: 4rem;
+
+            border-left: 1px solid var(--line-color);
+
+            padding-left: 25px;
+        }
+
+
+        .section-tag {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 5px;
+
+            font-size: 0.7rem;
+
+            color: var(--text-muted);
+        }
+
+
+        .section-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 2.4rem;
+
+            font-weight: 400;
+
+            color: var(--text-dark);
+        }
+
+
+        .photography-description {
+
+            max-width: 720px;
+
+            margin-bottom: 4rem;
+
+            font-size: 0.95rem;
+
+            color: var(--text-medium);
+
+            line-height: 1.9;
+        }
+
+
+        .gallery-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            grid-template-rows: repeat(2, 230px);
+
+            gap: 15px;
+        }
+
+
+        .gallery-item {
+
+            overflow: hidden;
+
+            background-color: var(--box-color);
+        }
+
+
+        .gallery-large {
+
+            grid-column: span 2;
+
+            grid-row: span 2;
+        }
+
+
+        .gallery-item img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            filter: grayscale(15%);
+
+            transition:
+                transform 0.7s ease,
+                filter 0.7s ease;
+        }
+
+
+        .gallery-item:hover img {
+
+            transform: scale(1.05);
+
+            filter: grayscale(0%);
+        }
+
+
+        /* =========================
+           MÁS FOTOGRAFÍAS
+        ========================= */
+
+        .more-photographs {
+
+            margin-top: 2.5rem;
+        }
+
+
+        .more-photographs a {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.1rem;
+
+            color: var(--text-dark);
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            transition:
+                color 0.3s ease,
+                transform 0.3s ease;
+        }
+
+
+        .more-photographs a:hover {
+
+            color: var(--text-muted);
+
+            transform: translateX(5px);
+        }
+
+
+        /* =========================
+           PROYECTOS
+        ========================= */
+
+        .portfolio-section {
+
+            padding: 7rem 5% 8rem;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            border-top: 1px solid rgba(140,126,118,0.2);
+        }
+
+
+        .portfolio-section .section-header {
+
+            margin-bottom: 3rem;
+        }
+
+
+        .portfolio-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            column-gap: 3rem;
+
+            row-gap: 4rem;
+        }
+
+
+        .portfolio-item {
+
+            display: block;
+
+            text-decoration: none;
+
+            color: inherit;
+
+            min-width: 0;
+        }
+
+
+        .portfolio-img-wrapper {
+
+            width: 100%;
+
+            height: 280px;
+
+            background-color: var(--box-color);
+
+            overflow: hidden;
+
+            margin-bottom: 1rem;
+
+            position: relative;
+        }
+
+
+        .project-placeholder {
+
+            width: 100%;
+
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background-color: var(--box-color);
+
+            color: var(--text-muted);
+
+            font-family: var(--font-serif);
+
+            font-size: 1.15rem;
+
+            transition:
+                transform 0.6s ease,
+                background-color 0.6s ease;
+        }
+
+
+        .portfolio-item:hover .project-placeholder {
+
+            transform: scale(1.025);
+
+            background-color: #e7d6cd;
+        }
+
+
+        .portfolio-meta {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 1rem;
+
+            padding-bottom: 0.8rem;
+
+            border-bottom: 1px solid var(--line-color);
+        }
+
+
+        .portfolio-item-title {
+
+            font-family: var(--font-serif);
+
+            font-size: 1.05rem;
+
+            font-weight: 400;
+
+            line-height: 1.4;
+
+            color: var(--text-dark);
+
+            margin-bottom: 0.15rem;
+        }
+
+
+        .portfolio-item-category {
+
+            display: block;
+
+            font-size: 0.57rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.7px;
+
+            color: var(--text-muted);
+        }
+
+
+        .portfolio-item-year {
+
+            font-size: 0.62rem;
+
+            color: var(--text-muted);
+
+            letter-spacing: 1.5px;
+
+            padding-top: 0.2rem;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           BOTÓN MÁS PROYECTOS
+        ========================= */
+
+        .more-projects {
+
+            display: flex;
+
+            justify-content: center;
+
+            margin-top: 4rem;
+        }
+
+
+        .more-projects a {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-family: var(--font-serif);
+
+            font-size: 1rem;
+
+            color: var(--text-dark);
+
+            text-decoration: none;
+
+            padding-bottom: 0.35rem;
+
+            border-bottom: 1px solid var(--line-color);
+
+            transition:
+                color 0.3s ease,
+                gap 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+
+        .more-projects a span {
+
+            font-family: var(--font-sans);
+
+            font-size: 0.85rem;
+        }
+
+
+        .more-projects a:hover {
+
+            color: var(--text-muted);
+
+            gap: 15px;
+
+            border-color: var(--text-muted);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background-color: var(--footer-color);
+
+            color: #eaded7;
+
+            padding: 5rem 6% 2.5rem 6%;
+        }
+
+
+        .footer-container {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns: 1.2fr 1fr;
+
+            gap: 5rem;
+
+            align-items: end;
+        }
+
+
+        .footer-name {
+
+            font-family: var(--font-serif);
+
+            font-size: 2rem;
+
+            font-weight: 400;
+
+            color: #fffaf7;
+
+            margin-bottom: 1rem;
+        }
+
+
+        .footer-description {
+
+            max-width: 520px;
+
+            font-size: 0.82rem;
+
+            color: #d8c9c0;
+
+            line-height: 1.9;
+        }
+
+
+        .footer-info {
+
+            text-align: right;
+        }
+
+
+        .footer-info p {
+
+            margin-bottom: 7px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 0.68rem;
+
+            color: #d8c9c0;
+        }
+
+
+        .footer-bottom {
+
+            max-width: 1400px;
+
+            margin: 3rem auto 0 auto;
+
+            padding-top: 1.5rem;
+
+            border-top: 1px solid rgba(255,255,255,0.2);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 0.65rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            color: #cbbab1;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 968px) {
+
+            header {
+
+                position: relative;
+
+                flex-direction: column;
+
+                gap: 1.5rem;
+            }
+
+
+            nav ul {
+
+                gap: 1.3rem;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .hero-section {
+
+                min-height: auto;
+
+                grid-template-columns: 1fr;
+
+                padding: 7rem 7% 7rem;
+
+                row-gap: 4rem;
+
+                text-align: center;
+            }
+
+
+            .hero-image-container {
+
+                justify-content: center;
+            }
+
+
+            .image-bg-box {
+
+                width: 300px;
+
+                height: 370px;
+            }
+
+
+            .hero-content {
+
+                max-width: 600px;
+
+                margin: 0 auto;
+            }
+
+
+            .hero-description {
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+
+            .gallery-grid {
+
+                grid-template-columns: repeat(2,1fr);
+
+                grid-template-rows: auto;
+            }
+
+
+            .gallery-item {
+
+                height: 230px;
+            }
+
+
+            .gallery-large {
+
+                grid-column: span 2;
+
+                grid-row: auto;
+
+                height: 350px;
+            }
+
+
+            .portfolio-grid {
+
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 3rem 1.8rem;
+            }
+
+
+            .portfolio-img-wrapper {
+
+                height: 250px;
+            }
+
+
+            .footer-container {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-info {
+
+                text-align: left;
+            }
+
+        }
+
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            header {
+
+                padding: 2rem 6%;
+            }
+
+
+            nav ul {
+
+                gap: 1rem;
+            }
+
+
+            nav ul li a {
+
+                font-size: 0.75rem;
+            }
+
+
+            .hero-section {
+
+                padding: 5rem 6% 6rem;
+
+                row-gap: 3.5rem;
+            }
+
+
+            .image-bg-box {
+
+                width: 250px;
+
+                height: 315px;
+            }
+
+
+            .hero-title {
+
+                font-size: 2.45rem;
+
+                letter-spacing: -0.5px;
+            }
+
+
+            .hero-tag {
+
+                font-size: 0.62rem;
+
+                letter-spacing: 3px;
+
+                margin-bottom: 1.2rem;
+            }
+
+
+            .hero-description {
+
+                font-size: 0.87rem;
+
+                line-height: 1.8;
+            }
+
+
+            .link-sobre-mi {
+
+                font-size: 1rem;
+            }
+
+
+            /* FOTOGRAFÍAS */
+
+            .photography-section {
+
+                padding: 5rem 6%;
+            }
+
+
+            .section-header {
+
+                margin-bottom: 2.8rem;
+
+                padding-left: 18px;
+            }
+
+
+            .section-title {
+
+                font-size: 2rem;
+            }
+
+
+            .photography-description {
+
+                font-size: 0.85rem;
+
+                margin-bottom: 3rem;
+            }
+
+
+            .gallery-grid {
+
+                grid-template-columns: 1fr;
+
+                grid-template-rows: auto;
+
+                gap: 12px;
+            }
+
+
+            .gallery-item {
+
+                height: 260px;
+            }
+
+
+            .gallery-large {
+
+                grid-column: auto;
+
+                height: 330px;
+            }
+
+
+            /* PROYECTOS */
+
+            .portfolio-section {
+
+                padding: 5rem 6% 5rem;
+            }
+
+
+            .portfolio-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 3rem;
+            }
+
+
+            .portfolio-img-wrapper {
+
+                height: 300px;
+            }
+
+
+            .portfolio-item-title {
+
+                font-size: 1rem;
+            }
+
+
+            .portfolio-item-category {
+
+                font-size: 0.55rem;
+            }
+
+
+            .more-projects {
+
+                margin-top: 3.5rem;
+            }
+
+
+            /* FOOTER */
+
+            footer {
+
+                padding: 4rem 6% 2rem;
+            }
+
+
+            .footer-container {
+
+                gap: 3rem;
+            }
+
+
+            .footer-name {
+
+                font-size: 1.7rem;
+            }
+
+
+            .footer-bottom {
+
+                flex-direction: column;
+
+                gap: 0.7rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         MENÚ
+    ========================= -->
+
+    <header>
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            María José Ardiles<br>
+            Portafolio
+        </a>
+
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a
+                        href="index.html"
+                        class="active"
+                    >
+                        Inicio
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="sobre-mi.html">
+                        Sobre mí
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#fotografias">
+                        Fotografías
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#trabajos">
+                        Proyectos
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="estudio.html">
+                        Estudio
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#contacto">
+                        Contacto
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==================================================
+         PRESENTACIÓN
+    ================================================== -->
+
+    <section class="hero-section">
+
+
+        <div class="hero-image-container">
+
+            <div class="image-bg-box">
+
+                <img
+                    src="Foto%20portafolio.jpg"
+                    alt="Fotografía de María José Ardiles"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                Portafolio
+            </span>
+
+
+            <h1 class="hero-title">
+                María José Ardiles
+            </h1>
+
+
+            <p class="hero-description">
+                Estudiante de último año de Diseño de Objetos Materiales,
+                interesada en la exploración de materiales, texturas y
+                relieves a través del diseño.
+            </p>
+
+
+            <a
+                href="sobre-mi.html"
+                class="link-sobre-mi"
+            >
+                Sobre mí →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOTOGRAFÍAS
+    ========================= -->
+
+    <section
+        class="photography-section"
+        id="fotografias"
+    >
+
+
+        <div class="section-header">
+
+            <span class="section-tag">
+                Registro visual
+            </span>
+
+
+            <h2 class="section-title">
+                Fotografías
+            </h2>
+
+        </div>
+
+
+        <p class="photography-description">
+
+            Galería de fotografías tomadas durante distintos viajes y recorridos,
+            como una forma de registrar lugares, atmósferas, detalles y momentos
+            observados durante el viaje.
+
+        </p>
+
+
+        <div class="gallery-grid">
+
+
+            <div class="gallery-item gallery-large">
+
+                <img
+                    src="Imagenes/vaticano.jpg"
+                    alt="Fotografía del Vaticano"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="Imagenes/roma.jpg"
+                    alt="Fotografía de Roma"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="Imagenes/roma1.jpg"
+                    alt="Fotografía de Roma"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="Imagenes/desierto.jpg"
+                    alt="Fotografía del desierto"
+                >
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="Imagenes/marruecos.jpg"
+                    alt="Fotografía de Marruecos"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="more-photographs">
+
+            <a href="fotografias.html">
+                Más fotografías →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROYECTOS
+    ========================= -->
+
+    <section
+        class="portfolio-section"
+        id="trabajos"
+    >
+
+
+        <div class="section-header">
+
+            <span class="section-tag">
+                Selección de proyectos
+            </span>
+
+
+            <h2 class="section-title">
+                Proyectos
+            </h2>
+
+        </div>
+
+
+        <div class="portfolio-grid">
+
+
+            <a
+                href="#"
+                class="portfolio-item"
+            >
+
+                <div class="portfolio-img-wrapper">
+
+                    <div class="project-placeholder">
+                        Proyecto 01
+                    </div>
+
+                </div>
+
+
+                <div class="portfolio-meta">
+
+                    <div>
+
+                        <h3 class="portfolio-item-title">
+                            Nombre del proyecto
+                        </h3>
+
+
+                        <span class="portfolio-item-category">
+                            Diseño de objetos
+                        </span>
+
+                    </div>
+
+
+                    <span class="portfolio-item-year">
+                        2026
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="portfolio-item"
+            >
+
+                <div class="portfolio-img-wrapper">
+
+                    <div class="project-placeholder">
+                        Proyecto 02
+                    </div>
+
+                </div>
+
+
+                <div class="portfolio-meta">
+
+                    <div>
+
+                        <h3 class="portfolio-item-title">
+                            Nombre del proyecto
+                        </h3>
+
+
+                        <span class="portfolio-item-category">
+                            Exploración material
+                        </span>
+
+                    </div>
+
+
+                    <span class="portfolio-item-year">
+                        2025
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="portfolio-item"
+            >
+
+                <div class="portfolio-img-wrapper">
+
+                    <div class="project-placeholder">
+                        Proyecto 03
+                    </div>
+
+                </div>
+
+
+                <div class="portfolio-meta">
+
+                    <div>
+
+                        <h3 class="portfolio-item-title">
+                            Nombre del proyecto
+                        </h3>
+
+
+                        <span class="portfolio-item-category">
+                            Diseño experimental
+                        </span>
+
+                    </div>
+
+
+                    <span class="portfolio-item-year">
+                        2025
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="portfolio-item"
+            >
+
+                <div class="portfolio-img-wrapper">
+
+                    <div class="project-placeholder">
+                        Proyecto 04
+                    </div>
+
+                </div>
+
+
+                <div class="portfolio-meta">
+
+                    <div>
+
+                        <h3 class="portfolio-item-title">
+                            Nombre del proyecto
+                        </h3>
+
+
+                        <span class="portfolio-item-category">
+                            Proyecto académico
+                        </span>
+
+                    </div>
+
+
+                    <span class="portfolio-item-year">
+                        2024
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="more-projects">
+
+            <a href="trabajos.html">
+
+                Ver más proyectos
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer id="contacto">
+
+
+        <div class="footer-container">
+
+
+            <div>
+
+                <h2 class="footer-name">
+                    María José Ardiles
+                </h2>
+
+
+                <p class="footer-description">
+
+                    Portafolio personal que reúne proyectos de diseño,
+                    procesos creativos, exploraciones materiales,
+                    registros y trabajos desarrollados durante
+                    mi formación académica.
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <p>
+                    Estudiante de último año
+                </p>
+
+
+                <p>
+                    Diseño de Objetos Materiales
+                </p>
+
+
+                <p>
+                    Pontificia Universidad Católica de Valparaíso
+                </p>
+
+
+                <p>
+                    Chile · 2026
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                Portafolio · María José Ardiles
+            </span>
+
+
+            <span>
+                2026
+            </span>
+
+        </div>
+
+
+    </footer>
+
+
+</body>
+
+</html>
